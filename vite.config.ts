@@ -12,5 +12,20 @@ export default defineConfig({
         secure: false,
       }
     }
-  }
+  },
+  build: {
+    // Ensure proper chunking for production
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          ui: ['lucide-react', 'axios'],
+        },
+      },
+    },
+    // Generate source maps for debugging production issues
+    sourcemap: true,
+  },
+  // Use absolute paths for production deployment
+  base: '/',
 })

@@ -98,6 +98,35 @@ The project uses:
 - **Vite** for fast development builds
 - **Tailwind CSS** for utility-first styling
 
+## 🚀 Deployment
+
+### Production Build
+```bash
+npm run build
+```
+
+### Deploy to Vercel
+```bash
+npm install -g vercel
+vercel --prod
+```
+
+### Deploy to Netlify
+```bash
+npm install -g netlify-cli
+npm run build
+netlify deploy --prod --dir=dist
+```
+
+### Troubleshooting Production Issues
+
+If you encounter "Failed to load module script" errors in production:
+
+1. **Check `PRODUCTION_DEPLOYMENT.md`** for platform-specific solutions
+2. **SPA Routing**: Ensure your server serves `index.html` for all routes
+3. **MIME Types**: Server must serve `.js` files with `application/javascript`
+4. **Base Path**: Update `vite.config.ts` base path for subdirectory deployments
+
 ## Contributing
 
 1. Ensure your backend is running and accessible
