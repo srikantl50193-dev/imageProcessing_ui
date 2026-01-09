@@ -60,8 +60,8 @@ function App() {
     setIsVisible(true);
   }, []);
 
-  // API base URL - proxied through Vite to backend
-  const API_BASE_URL = '/api/images';
+  // API base URL - production backend
+  const API_BASE_URL = 'https://image-processing-backend-three.vercel.app/api/images';
 
   const handleFileSelect = useCallback((file: File) => {
     // Validate file type
