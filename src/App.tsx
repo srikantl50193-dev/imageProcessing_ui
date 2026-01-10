@@ -137,7 +137,7 @@ function App() {
         setUploadStatus('processing');
         setUploadProgress(100);
         setImageStatus({
-          id: response.data.imageId,
+          id: response.data.id,
           status: 'processing',
         });
 
@@ -153,7 +153,7 @@ function App() {
   const pollImageStatus = async (imageId: string) => {
     const poll = async () => {
       try {
-        const response = await axios.get(`${API_BASE_URL}/${imageId}/status`);
+        const response = await axios.get(`${API_BASE_URL}/status?id=${imageId}`);
         const status: ImageStatus = response.data;
 
         setImageStatus(status);
@@ -231,7 +231,7 @@ function App() {
     if (!imageStatus?.id) return;
 
     try {
-      const response = await axios.delete(`${API_BASE_URL}/${imageStatus.id}`);
+      const response = await axios.delete(`${API_BASE_URL}/delete?id=${imageStatus.id}`);
 
       // Set success message with details
       setDeleteSuccess({
