@@ -61,7 +61,7 @@ function App() {
   }, []);
 
   // API base URL - production backend (direct path to avoid rewrite caching)
-  const API_BASE_URL = 'https://image-processing-backend-three.vercel.app/api';
+  const API_BASE_URL = 'https://image-processing-backend-three.vercel.app/api'; // Updated
 
   const handleFileSelect = useCallback((file: File) => {
     // Validate file type
