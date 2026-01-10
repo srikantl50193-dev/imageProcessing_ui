@@ -161,15 +161,20 @@ function App() {
   };
 
   const pollImageStatus = async (imageId: string) => {
+    console.log('Starting status polling for imageId:', imageId);
     const poll = async () => {
       try {
+        console.log('Polling status for imageId:', imageId);
         const response = await axios.get(`${API_BASE_URL}/status?id=${imageId}`);
         const status: ImageStatus = response.data;
+        console.log('Status response:', status);
 
         setImageStatus(status);
         setUploadStatus(status.status);
+        console.log('Updated UI state - uploadStatus:', status.status, 'imageStatus:', status);
 
         if (status.status === 'completed' || status.status === 'failed') {
+          console.log('Stopping polling - status:', status.status);
           if (pollingIntervalRef.current) {
             clearInterval(pollingIntervalRef.current);
             pollingIntervalRef.current = null;
