@@ -133,16 +133,26 @@ function App() {
         },
       });
 
+      console.log('Upload response:', response.data); // Debug log
       if (response.data.success) {
+        const imageId = response.data.id;
+        console.log('Using imageId:', imageId); // Debug log
+        if (!imageId) {
+          console.error('imageId is undefined!', response.data);
+          setError('Upload failed: Invalid response from server');
+          setUploadStatus('failed');
+          return;
+        }
+
         setUploadStatus('processing');
         setUploadProgress(100);
         setImageStatus({
-          id: response.data.id,
+          id: imageId,
           status: 'processing',
         });
 
         // Start polling for status
-        pollImageStatus(response.data.imageId);
+        pollImageStatus(imageId);
       }
     } catch (err: any) {
       setUploadStatus('failed');
